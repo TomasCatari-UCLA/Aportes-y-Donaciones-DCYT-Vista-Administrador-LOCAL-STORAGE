@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GESTION DE APORTES Y DONACIONES DCYT - VISTA ADMNISTRADOR</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/png" href="./resources/favicon.png">
+    <meta property="og:title" content="GESTION APORTES Y DONACIONES DCYT-VISTA ADMINISTRADOR" />
+    <!-- Descripción corta y atractiva -->
+    <meta property="og:description" content="GESTION DE APORTES Y DONACIONES DCYT-VISTA ADMINISTRADOR " />
+    <!-- Imagen que se muestra en WhatsApp (logo o imagen destacada, 800x418 px recomendado) -->
+    <meta property="og:image" content="https://aportes-y-donaciones-dcyt-vista-adm.vercel.app/resources/logo.png" />
+    <!-- URL del proyecto -->
+    <meta property="og:url" content="https://aportes-y-donaciones-dcyt-vista-adm.vercel.app/" />
+    <!-- Tipo de contenido -->
+    <meta property="og:type" content="website" />
+</head>
+<body>
+
+    <div id="app-container">
+        <header>
+            <h2>APORTES Y DONACIONES<br>DCYT (ADMINISTRADOR)</h2>
+        </header>
+
+        <section id="dcyt">
+            <div class="stats-card">
+                <div class="stat-row"><span class="txt-blue">Total Aportes:</span><span class="txt-blue" id="lblTotalAportes">0</span></div>
+                <div class="stat-divider"></div>
+                <div class="stat-row"><span class="txt-green">Efectivo:</span><span class="txt-green" id="lblEfectivo">0</span></div>
+                <div class="stat-row"><span class="txt-yellow">Especie:</span><span class="txt-yellow" id="lblEspecie">0</span></div>
+                <div class="stat-row"><span class="txt-red">Monto (Bs):</span><span class="txt-red" id="lblMontoTotal">0.00</span></div>
+            </div>
+            
+            <div class="action-bar">
+                <button id="dcyt_btQuitarFiltro" class="btn-app btn-red" style="display: none;">❌ Quitar Filtro</button>
+                <button id="dcyt_btEstadisticas" class="btn-app btn-grey">📊 Resumen analítico</button>
+                <button id="dcyt_btBuscar" class="btn-app btn-search">🔍 Buscar</button>
+                <button id="dcyt_btAgregar" class="btn-app btn-add">➕ Agregar</button>
+            </div>
+            
+            <div id="dcyt_divTabla"></div>
+        </section>
+
+        <section id="resumenAnalitico" style="display: none;">
+            <div class="formulario-card" style="border-top: 5px solid #666;">
+                <h2 class="form-title">RESUMEN ANALÍTICO DE APORTES Y DONACIONES</h2>
+                
+                <h4 class="table-header">Información por Tipo de Donación</h4>
+                <table class="analytics-table">
+                    <thead><tr><th>Tipo</th><th>Cantidad</th><th>Porcentaje</th><th>Valor Total</th><th>Valor Promedio</th></tr></thead>
+                    <tbody id="tbl_tipoDonacion"></tbody>
+                </table>
+
+                <h4 class="table-header">Información por Tipo de Donador</h4>
+                <table class="analytics-table">
+                    <thead><tr><th>Tipo Donador</th><th>Cantidad</th><th>Porcentaje</th><th>Aporte Total Cash</th><th>Aporte Promedio</th></tr></thead>
+                    <tbody id="tbl_tipoDonador"></tbody>
+                </table>
+
+                <h4 class="table-header">Información Adicional Relevante</h4>
+                <div class="kpi-grid">
+                    <div class="kpi-box"><span>Cantidad de Donantes Únicos</span><b id="kpi_unicos">0</b></div>
+                    <div class="kpi-box"><span>Monto Total en Efectivo</span><b id="kpi_montoTotal" class="txt-green">0</b></div>
+                    <div class="kpi-box"><span>Donación Máxima en Efectivo</span><b id="kpi_max">0</b></div>
+                    <div class="kpi-box"><span>Donación Minima en Efectivo</span><b id="kpi_min">0</b></div>
+                    <div class="kpi-box"><span>Valor Promedio de Donación (Efectivo)</span><b id="kpi_promedio">0</b></div>
+                </div>
+
+                <h4 class="table-header">Distribución Temporal (Trimestres)</h4>
+                <table class="analytics-table">
+                    <thead><tr><th>Período</th><th>Registrados</th></tr></thead>
+                    <tbody id="tbl_temporal"></tbody>
+                </table>
+
+                <h4 class="table-header">Observaciones</h4>
+                <ul id="listaObservaciones" style="font-size: 0.95rem; color: #444; line-height: 1.6; padding-left: 20px; list-style-type: disc;">
+                    </ul>
+
+                <div class="form-actions" style="margin-top:20px;">
+                    <button id="btCerrarResumen" class="btn-app btn-search" style="width: 100%;">🔙 Volver al Listado</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="aporte" style="display: none;">
+            <div class="formulario-card">
+                <h2 class="form-title" id="aporte_lblTitulo">Gestión de Aporte</h2>
+                <div class="form-group"><label>ID Aporte</label><input type="text" id="aporte_inIdAporte"></div>
+                <div class="form-group"><label>Fecha</label><input type="date" id="aporte_inFecha"></div>
+                <div class="form-group"><label>Tipo</label><select id="aporte_slTipo"></select></div>
+                <div class="form-group"><label>Descripción</label><input type="text" id="aporte_inDescripcion"></div>
+                <div class="form-group"><label>Monto (Bs.)</label><input type="number" id="aporte_inMonto"></div>
+                <div class="form-group"><label>Donador</label><input type="text" id="aporte_inNomDonador"></div>
+                <div class="form-group"><label>Tipo Donador</label><select id="aporte_slTipoDonador"></select></div>
+                <div class="form-actions">
+                    <button id="aporte_btCancelar" class="btn-app btn-search">Cancelar</button>
+                    <button id="aporte_btAceptar" class="btn-app btn-add">Aceptar</button>
+                    <button id="aporte_btGuardar" class="btn-app btn-add" style="display: none;">Guardar</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="consultarAporte" style="display: none;">
+            <div class="formulario-card" style="border-left: 6px solid #0056b3;">
+                <h2 class="form-title">Consultar Aporte</h2>
+                <div class="card-content">
+                    <p><strong>ID:</strong> <span id="consultar_lblIdAporte"></span></p>
+                    <p><strong>Fecha:</strong> <span id="consultar_lblFecha"></span></p>
+                    <p><strong>Tipo:</strong> <span id="consultar_lblTipo"></span></p>
+                    <p><strong>Monto:</strong> <span id="consultar_lblMonto"></span></p>
+                    <div class="stat-divider"></div>
+                    <p><strong>Donador:</strong> <span id="consultar_lblNomDonador"></span> (<span id="consultar_lblTipoDonador"></span>)</p>
+                    <p><strong>Descripción:</strong> <span id="consultar_lblDescripcion"></span></p>
+                </div>
+                <div class="form-actions"><button id="consultar_btVolver" class="btn-app btn-search" style="width: 100%;">Volver</button></div>
+            </div>
+        </section>
+
+        <footer>UCLA - Barquisimeto - Venezuela</footer>
+    </div>
+
+    <div id="modalEliminar" class="modal-overlay" style="display: none;">
+        <div class="modal-confirm-box">
+            <h3>Confirmar Eliminación</h3>
+            <div class="modal-buttons-row"><button id="btConfirmarNo" class="btn-grey">No</button><button id="btConfirmarSi" class="btn-red">Sí</button></div>
+        </div>
+    </div>
+    <div id="modalBuscar" class="modal-overlay" style="display: none;">
+        <div class="modal-confirm-box" style="text-align: left; max-width: 350px;">
+            <h3>Búsqueda Avanzada</h3>
+            <div style="max-height: 400px; overflow-y: auto;">
+                <div class="form-group"><label>ID:</label><input type="text" id="bus_inIdAporte"></div>
+                <div class="form-group"><label>Fecha:</label><input type="date" id="bus_inFecha"></div>
+                <div class="form-group"><label>Tipo:</label><select id="bus_slTipo"></select></div>
+                <div class="form-group"><label>Monto:</label><input type="number" id="bus_inMonto"></div>
+                <div class="form-group"><label>Donador:</label><input type="text" id="bus_inNomDonador"></div>
+                <div class="form-group"><label>T. Donador:</label><select id="bus_slTipoDonador"></select></div>
+                <div class="form-group"><label>Desc:</label><input type="text" id="bus_inDescripcion"></div>
+            </div>
+            <div class="modal-buttons-row"><button id="btBuscarCancelar" class="btn-grey">Cancelar</button><button id="btBuscarAceptar" class="btn-app btn-add">Buscar</button></div>
+        </div>
+    </div>
+
+    <script type="module">
+        import Cl_index from "./dist/Cl_index.js";
+        new Cl_index();
+    </script>
+</body>
+</html>
